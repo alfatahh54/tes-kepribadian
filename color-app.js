@@ -81,11 +81,13 @@
   function render() {
     app.innerHTML =
       '<section class="hero"><p class="eyebrow">Berdasarkan warna kulit</p><h1>Cek Warna &amp; Gaya</h1><p>Unggah atau ambil foto wajah untuk melihat palet warna Anda.</p></section>' +
-      '<section class="card"><div class="no-print"><label for="file"><b>Pilih foto wajah</b></label><input id="file" type="file" accept="image/*">' +
+      '<section class="card"><div class="no-print"><b>Ambil foto wajah</b>' + window.Camera.buttons +
+      '<label for="file">Atau pilih foto dari galeri</label><input id="file" type="file" accept="image/*">' +
       '<p class="note">Gunakan cahaya alami, tanpa filter dan riasan tebal. Foto diproses di perangkat ini, tidak diunggah dan tidak disimpan. Hanya hasil warnanya yang disimpan di browser ini agar bisa tampil di laporan kepribadian.</p>' +
       (photo ? '<p class="note">Agar lebih akurat, ketuk pipi atau dahi pada foto (boleh beberapa titik).</p>' : '') + '</div>' +
       (message ? '<p class="warn" role="alert">' + message + '</p>' : '') + '<div id="stage"></div></section>' + result();
 
+    window.Camera.bind(open);
     document.getElementById('file').onchange = function (e) { open(e.target.files[0]); };
     if (!photo) return;
     document.getElementById('stage').appendChild(photo);

@@ -117,12 +117,14 @@
     const done = points.length === total;
     app.innerHTML =
       '<section class="hero"><p class="eyebrow">Berdasarkan bentuk wajah</p><h1>Cari Bentuk Kacamata</h1><p>Unggah foto wajah, tandai beberapa titik, lalu coba bingkainya.</p></section>' +
-      '<section class="card"><div class="no-print"><label for="file"><b>Pilih foto wajah</b></label><input id="file" type="file" accept="image/*">' +
+      '<section class="card"><div class="no-print"><b>Ambil foto wajah</b>' + window.Camera.buttons +
+      '<label for="file">Atau pilih foto dari galeri</label><input id="file" type="file" accept="image/*">' +
       '<p class="note">Foto lurus dari depan, dahi terlihat, tanpa kacamata. Foto diproses di perangkat ini, tidak diunggah dan tidak disimpan.</p>' +
       (image && !done ? '<p role="status"><b>Titik ' + (points.length + 1) + ' dari ' + total + ':</b> ketuk ' + G.POINTS[points.length] + '</p>' : '') +
       (image && points.length ? '<div class="actions"><button id="undo" class="secondary">Batalkan titik terakhir</button><button id="clear" class="secondary">Tandai ulang</button></div>' : '') +
       '</div>' + (message ? '<p class="warn" role="alert">' + message + '</p>' : '') + '<div id="stage"></div></section>' + result();
 
+    window.Camera.bind(open);
     document.getElementById('file').onchange = function (e) { open(e.target.files[0]); };
     if (!image) return;
     const canvas = document.createElement('canvas');

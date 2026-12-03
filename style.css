@@ -96,6 +96,11 @@ summary { cursor: pointer; font-weight: 600; }
 .pick { padding: 8px 14px; border-radius: 99px; border: 2px solid var(--line); background: #fff; }
 .pick.on { border-color: var(--accent); background: var(--accent); color: #fff; }
 
+.camera { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; background: #14141c; color: #fff; }
+.camera video { width: 100%; max-width: 640px; max-height: 65vh; border-radius: 12px; background: #000; }
+.camera video.mirror { transform: scaleX(-1); }
+.camera .actions { justify-content: center; }
+
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 @keyframes grow { from { width: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
