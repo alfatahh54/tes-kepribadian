@@ -7,7 +7,8 @@
     'Sudut rahang kiri', 'Sudut rahang kanan',
     'Tengah mata kiri', 'Tengah mata kanan'
   ];
-  const FRAMES = { kotak: 'Kotak / persegi panjang', bulat: 'Bulat', oval: 'Oval', cateye: 'Cat-eye', aviator: 'Aviator', browline: 'Browline' };
+  const FRAMES = { kotak: 'Kotak / persegi panjang', bulat: 'Bulat', oval: 'Oval', cateye: 'Cat-eye', aviator: 'Aviator', browline: 'Browline',
+    wayfarer: 'Wayfarer', geometris: 'Geometris (heksagon)', besar: 'Oversized', setengah: 'Setengah bingkai' };
   const SHAPES = {
     oval: { name: 'Oval', why: 'Proporsi seimbang, sehingga banyak model cocok. Jaga lebar bingkai sebanding dengan lebar wajah.', best: ['kotak', 'aviator', 'browline'], avoid: 'Bingkai yang jauh lebih lebar dari wajah.' },
     bulat: { name: 'Bulat', why: 'Garis tegas dan bersudut memberi kesan wajah lebih panjang dan berstruktur.', best: ['kotak', 'browline', 'cateye'], avoid: 'Bingkai bulat kecil.' },

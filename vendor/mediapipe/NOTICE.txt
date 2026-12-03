@@ -1,0 +1,2 @@
+MediaPipe Tasks Vision 1.2.3 (npm @mediapipe/tasks-vision) dan model face_landmarker float16/1 dari Google.
+Lisensi paket: Apache-2.0, https://www.apache.org/licenses/LICENSE-2.0

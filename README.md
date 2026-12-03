@@ -9,6 +9,9 @@ Situs statis tanpa build dan tanpa dependensi.
 ## Menjalankan lokal
     python3 -m http.server 8000
 
+Deteksi wajah di `kacamata.html` memakai MediaPipe (folder `vendor/`) dan
+hanya jalan lewat server (lokal atau Vercel), bukan file yang dibuka langsung.
+
 ## Tes
     node test.js
 
