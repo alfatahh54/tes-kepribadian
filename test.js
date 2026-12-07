@@ -81,3 +81,5 @@ SD.TRAVEL.forEach(t => assert.ok(W.SHAPES[t[2]] && W.SHAPES[t[3]]));
 Object.keys(color.STYLES).forEach(k => assert.ok(SD.SCENT[k], k));
 Object.keys(color.TONES).forEach(k => assert.ok(SD.SEASONS[k].length === 3 && SD.NEUTRALS[k] && SD.METALS[k]));
 console.log('Materi Laporan Gaya lulus');
+Object.keys(G.FRAMES).forEach(k => assert.ok(G.SIZES[k], 'ukuran ' + k));
+console.log('Model pasaran lulus');

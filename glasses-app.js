@@ -7,6 +7,8 @@
   let points = [];
   let shape = null;  // pilihan manual menimpa hasil ukur
   let frame = null;
+  let color = 'asli'; // 'asli' = warna bawaan tiap model
+  let lens = 'bening';
   let message = '';
   let busy = false;     // deteksi otomatis sedang berjalan
   let current = 0;      // menandai foto terbaru
@@ -74,7 +76,7 @@
       });
       return;
     }
-    window.Frames.onFace(g, frame, points[8], points[9]);
+    window.Frames.onFace(g, frame, points[8], points[9], color, [points[4], points[5]], lens);
   }
 
   // Kartu bergambar; model yang disarankan ditampilkan lebih dulu.
@@ -88,14 +90,7 @@
   }
   function drawIcons() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-icon]'), function (c) {
-      const g = c.getContext('2d');
-      g.translate(80, 37);
-      g.strokeStyle = '#17171c';
-      g.lineWidth = 3;
-      [-1, 1].forEach(function (side) {
-        g.save(); g.translate(side * 34, 0); window.Frames.lens(g, c.getAttribute('data-icon'), 54, side); g.restore();
-      });
-      g.beginPath(); g.moveTo(-8, -5); g.quadraticCurveTo(0, -12, 8, -5); g.stroke();
+      window.Frames.icon(c, c.getAttribute('data-icon'), color, lens);
     });
   }
 
@@ -105,6 +100,26 @@
     }).join('') + '</div>';
   }
 
+  function finishNames() {
+    const names = { asli: 'Bawaan model' };
+    Object.keys(window.Frames.FINISHES).forEach(function (k) { names[k] = window.Frames.FINISHES[k].name; });
+    return names;
+  }
+
+  function lensNames() {
+    const names = {};
+    Object.keys(window.Frames.LENSES).forEach(function (k) { names[k] = window.Frames.LENSES[k].name; });
+    return names;
+  }
+  // Tautan hanya membuka pencarian; tidak ada data pengguna yang dikirim.
+  function market() {
+    const sun = lens === 'hitam' || lens === 'cokelat';
+    const q = encodeURIComponent((sun ? 'kacamata hitam ' : 'frame kacamata ') + G.FRAMES[frame].replace(/[()\/]/g, ' ').toLowerCase());
+    const link = function (url, name) { return '<a href="' + url + q + '" target="_blank" rel="noopener noreferrer">' + name + '</a>'; };
+    return '<h4>' + G.FRAMES[frame] + ' di pasaran</h4><p>Kisaran ukuran umum (lensa □ jembatan): <b>' + G.SIZES[frame] + ' mm</b></p><p>Cari di ' +
+      link('https://shopee.co.id/search?keyword=', 'Shopee') + ' · ' + link('https://www.tokopedia.com/search?q=', 'Tokopedia') + '</p>';
+  }
+
   function result() {
     if (points.length < total) return '';
     const s = G.SHAPES[shape];
@@ -112,7 +127,8 @@
     Object.keys(G.SHAPES).forEach(function (k) { names[k] = G.SHAPES[k].name; });
     return '<section class="card"><h3>Bentuk wajah: ' + s.name + '</h3><p>' + s.why + '</p>' +
       '<p><b>Disarankan:</b> ' + s.best.map(function (k) { return G.FRAMES[k]; }).join(', ') + '.</p><p><b>Kurang disarankan:</b> ' + s.avoid + '</p></section>' +
-      '<section class="card no-print"><h3>Coba bingkai di foto</h3>' + gallery(s.best) +
+      '<section class="card no-print"><h3>Coba bingkai di foto</h3>' + gallery(s.best) + '<h4>Warna bingkai</h4>' + chips(finishNames(), color, 'finish') +
+      '<h4>Lensa</h4>' + chips(lensNames(), lens, 'lens') + market() +
       '<h4>Hasil terasa kurang pas? Pilih bentuk wajah sendiri</h4>' + chips(names, shape, 'shape') + '</section>' +
       '<p class="note">Perkiraan otomatis dari foto. Pratinjau hanya ilustrasi, bukan ukuran bingkai sebenarnya; tetap coba langsung di optik.</p>' +
       '<div class="actions no-print"><button id="print">Cetak / Simpan PDF</button></div>';
@@ -164,7 +180,9 @@
         if (b.getAttribute('data-shape')) {
           shape = b.getAttribute('data-shape');
           frame = G.SHAPES[shape].best[0];
-        } else frame = b.getAttribute('data-frame');
+        } else if (b.getAttribute('data-finish')) color = b.getAttribute('data-finish');
+        else if (b.getAttribute('data-lens')) lens = b.getAttribute('data-lens');
+        else frame = b.getAttribute('data-frame');
         again();
       };
     });

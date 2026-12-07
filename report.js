@@ -104,7 +104,7 @@
       g.quadraticCurveTo(chin.x + size * 0.2, y - size * 0.01, size, y + size * 0.1);
       g.lineTo(size, size); g.fill();
     }
-    if (opts.frame && face) window.Frames.onFace(g, opts.frame, map(face[8]), map(face[9]), opts.frameColor);
+    if (opts.frame && face) window.Frames.onFace(g, opts.frame, map(face[8]), map(face[9]), opts.finish, [map(face[4]), map(face[5])]);
     if (opts.lines && face) {
       g.strokeStyle = '#f0c14b'; g.lineWidth = 2; g.setLineDash([7, 5]);
       [[2, 3], [4, 5], [6, 7], [0, 1]].forEach(function (pair) {
@@ -214,8 +214,8 @@
       '<p class="hint">Panduan umum, bukan diagnosis atau saran medis. Keluhan yang berlanjut perlu diperiksa dokter kulit.</p>');
 
     page('Kacamata & Aksesori', 'Kacamata & Aksesori', 'Wajah ' + x.shape.name.toLowerCase() + ', logam ' + x.metals[0][0].toLowerCase(),
-      box('Bingkai yang disarankan', grid(3, frames.slice(0, 3).map(function (k, i) { return img(portrait({ frame: k, frameColor: ['#17171c', '#6b4423', '#a8832f'][i] }), frameName(k)); })) + '<p>' + x.shape.why + '</p>' + (face ? '' : '<p class="hint">Pratinjau bingkai tidak tersedia karena wajah tidak terdeteksi.</p>'), 'good') +
-      box('Alternatif untuk dicoba', grid(3, frames.slice(3, 6).map(function (k) { return img(portrait({ frame: k, frameColor: '#49382e' }), frameName(k)); }))) +
+      box('Bingkai yang disarankan', grid(3, frames.slice(0, 3).map(function (k) { return img(portrait({ frame: k }), frameName(k)); })) + '<p>' + x.shape.why + '</p>' + (face ? '' : '<p class="hint">Pratinjau bingkai tidak tersedia karena wajah tidak terdeteksi.</p>'), 'good') +
+      box('Alternatif untuk dicoba', grid(3, frames.slice(3, 6).map(function (k) { return img(portrait({ frame: k }), frameName(k)); }))) +
       box('Sebaiknya dihindari', '<p>' + x.shape.avoid + '</p>', 'bad') +
       grid(2, [box('Logam', swatch(x.metals)), box('Aksesori', list(['Jam tangan dengan ukuran sebanding pergelangan', 'Ikat pinggang senada sepatu', 'Satu aksen utama saja'], 'ok'))]));
 
