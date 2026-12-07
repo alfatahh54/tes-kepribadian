@@ -69,3 +69,15 @@ assert.strictEqual(face(120, 90, 100, 80), 'bulat');
 assert.strictEqual(face(140, 90, 100, 82), 'oval');
 Object.values(G.SHAPES).forEach(s => assert.ok(s.best.every(k => G.FRAMES[k])));
 console.log('Kacamata lulus');
+
+const SD = require('./style-data');
+const W = require('./garments');
+Object.values(SD.GENDER).forEach(g => {
+  Object.keys(G.SHAPES).forEach(k => assert.strictEqual(g.hair[k].length, 6, k));
+  Object.values(g.outfits).forEach(rows => rows.forEach(o => o.slice(1).forEach(s => assert.ok(W.SHAPES[s], s))));
+  g.capsule.forEach(c => assert.ok(W.SHAPES[c[1]], c[1]));
+});
+SD.TRAVEL.forEach(t => assert.ok(W.SHAPES[t[2]] && W.SHAPES[t[3]]));
+Object.keys(color.STYLES).forEach(k => assert.ok(SD.SCENT[k], k));
+Object.keys(color.TONES).forEach(k => assert.ok(SD.SEASONS[k].length === 3 && SD.NEUTRALS[k] && SD.METALS[k]));
+console.log('Materi Laporan Gaya lulus');

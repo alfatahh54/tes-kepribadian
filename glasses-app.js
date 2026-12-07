@@ -10,24 +10,6 @@
   let message = '';
   let busy = false;     // deteksi otomatis sedang berjalan
   let current = 0;      // menandai foto terbaru
-  let detector = null;  // dimuat sekali, saat foto pertama
-
-  // Titik MediaPipe, urutannya sama dengan G.POINTS.
-  const LANDMARKS = [10, 152, 54, 284, 234, 454, 172, 397, 468, 473];
-
-  function loadDetector() {
-    if (!detector) {
-      const base = new URL('vendor/mediapipe/', document.baseURI).href;
-      detector = import(base + 'vision_bundle.mjs').then(function (v) {
-        return v.FilesetResolver.forVisionTasks(base + 'wasm').then(function (files) {
-          return v.FaceLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: base + 'face_landmarker.task' }, runningMode: 'IMAGE', numFaces: 2 });
-        });
-      });
-      detector.catch(function () { detector = null; });
-    }
-    return detector;
-  }
-
   function finish() {
     shape = G.classify(G.measure(points));
     frame = G.SHAPES[shape].best[0];
@@ -37,17 +19,14 @@
     const mine = ++current;
     busy = true;
     render();
-    loadDetector().then(function (d) {
+    window.Face.load().then(function (d) {
       if (mine !== current) return;
       const faces = d.detect(image).faceLandmarks;
       busy = false;
       if (faces.length !== 1) {
         message = (faces.length ? 'Terdeteksi lebih dari satu wajah.' : 'Wajah tidak terdeteksi.') + ' Coba foto lain, atau tandai titik secara manual.';
       } else {
-        points = LANDMARKS.map(function (i) { return { x: faces[0][i].x * image.width, y: faces[0][i].y * image.height }; });
-        // Titik teratas model berada di bawah garis rambut, jadi diperpanjang sedikit (perkiraan).
-        const top = points[0], chin = points[1];
-        points[0] = { x: top.x + (top.x - chin.x) * 0.1, y: top.y + (top.y - chin.y) * 0.1 };
+        points = window.Face.points(faces[0], image.width, image.height);
         finish();
       }
       render();
@@ -83,49 +62,6 @@
     img.src = url;
   }
 
-  function lens(g, kind, w, side) {
-    const h = w * 0.7;
-    g.beginPath();
-    if (kind === 'bulat') g.arc(0, 0, w * 0.45, 0, Math.PI * 2);
-    else if (kind === 'oval') g.ellipse(0, 0, w / 2, h * 0.45, 0, 0, Math.PI * 2);
-    else if (kind === 'cateye') {
-      g.moveTo(side * w * 0.58, -h * 0.62);
-      g.quadraticCurveTo(side * w * 0.5, h * 0.45, 0, h * 0.42);
-      g.quadraticCurveTo(-side * w * 0.5, h * 0.4, -side * w * 0.46, -h * 0.25);
-      g.quadraticCurveTo(0, -h * 0.5, side * w * 0.58, -h * 0.62);
-    } else if (kind === 'aviator') {
-      g.moveTo(-w * 0.48, -h * 0.4);
-      g.lineTo(w * 0.48, -h * 0.4);
-      g.bezierCurveTo(w * 0.55, h * 0.75, -w * 0.55, h * 0.75, -w * 0.48, -h * 0.4);
-    } else if (kind === 'wayfarer') {
-      g.moveTo(-w * 0.54, -h * 0.46);
-      g.lineTo(w * 0.54, -h * 0.46);
-      g.lineTo(w * 0.4, h * 0.42);
-      g.lineTo(-w * 0.4, h * 0.42);
-    } else if (kind === 'geometris') {
-      [[-0.5, 0], [-0.28, -0.6], [0.28, -0.6], [0.5, 0], [0.28, 0.6], [-0.28, 0.6]].forEach(function (p, i) {
-        g[i ? 'lineTo' : 'moveTo'](p[0] * w, p[1] * h);
-      });
-    } else if (kind === 'besar') g.ellipse(0, h * 0.06, w * 0.56, h * 0.66, 0, 0, Math.PI * 2);
-    else if (kind === 'setengah') {
-      // Hanya bagian atas dan sisi; bawah lensa tanpa bingkai.
-      g.moveTo(-w / 2, h * 0.15);
-      g.lineTo(-w / 2, -h * 0.4);
-      g.lineTo(w / 2, -h * 0.4);
-      g.lineTo(w / 2, h * 0.15);
-      g.stroke();
-      return;
-    } else g.rect(-w / 2, -h * 0.4, w, h * 0.8);
-    g.closePath();
-    g.stroke();
-    if (kind === 'browline') {
-      g.save();
-      g.lineWidth *= 2.5;
-      g.beginPath(); g.moveTo(-w / 2, -h * 0.4); g.lineTo(w / 2, -h * 0.4); g.stroke();
-      g.restore();
-    }
-  }
-
   function draw(canvas) {
     const g = canvas.getContext('2d');
     g.drawImage(image, 0, 0);
@@ -138,22 +74,7 @@
       });
       return;
     }
-    // Urutkan mata dari kiri ke kanan agar urutan ketukan tidak membalik bingkai.
-    const eyes = [points[8], points[9]].sort(function (a, b) { return a.x - b.x; });
-    const gap = Math.hypot(eyes[1].x - eyes[0].x, eyes[1].y - eyes[0].y);
-    const angle = Math.atan2(eyes[1].y - eyes[0].y, eyes[1].x - eyes[0].x);
-    const w = gap * 0.82;
-    g.save();
-    g.translate((eyes[0].x + eyes[1].x) / 2, (eyes[0].y + eyes[1].y) / 2);
-    g.rotate(angle);
-    g.strokeStyle = '#17171c';
-    g.lineWidth = Math.max(2, gap * 0.045);
-    [-1, 1].forEach(function (side) {
-      g.save(); g.translate(side * gap / 2, 0); lens(g, frame, w, side); g.restore();
-      g.beginPath(); g.moveTo(side * (gap / 2 + w / 2), -w * 0.15); g.lineTo(side * (gap / 2 + w * 0.8), -w * 0.18); g.stroke();
-    });
-    g.beginPath(); g.moveTo(-(gap - w) / 2, -w * 0.1); g.quadraticCurveTo(0, -w * 0.2, (gap - w) / 2, -w * 0.1); g.stroke();
-    g.restore();
+    window.Frames.onFace(g, frame, points[8], points[9]);
   }
 
   // Kartu bergambar; model yang disarankan ditampilkan lebih dulu.
@@ -172,7 +93,7 @@
       g.strokeStyle = '#17171c';
       g.lineWidth = 3;
       [-1, 1].forEach(function (side) {
-        g.save(); g.translate(side * 34, 0); lens(g, c.getAttribute('data-icon'), 54, side); g.restore();
+        g.save(); g.translate(side * 34, 0); window.Frames.lens(g, c.getAttribute('data-icon'), 54, side); g.restore();
       });
       g.beginPath(); g.moveTo(-8, -5); g.quadraticCurveTo(0, -12, 8, -5); g.stroke();
     });

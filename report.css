@@ -1,0 +1,58 @@
+.form label, .card > label { display: block; font-weight: 600; margin-bottom: 12px; }
+.form select, .form input { display: block; width: 100%; margin-top: 4px; padding: 10px; font: inherit; border: 1px solid #c5c9da; border-radius: 10px; background: #fff; }
+.preview { display: block; width: 180px; border-radius: 12px; margin: 0 auto; }
+
+main.report { max-width: none; padding: 8px; }
+.toolbar { display: flex; justify-content: center; gap: 12px; margin: 8px 0 16px; }
+.toolbar button { padding: 10px 20px; border-radius: 99px; border: 2px solid #4d2a45; background: #4d2a45; color: #fff; }
+.toolbar button.secondary { background: #fff; color: #4d2a45; }
+.sheet { width: 794px; min-height: 1122px; margin: 0 auto 16px; padding: 28px 32px 46px; position: relative; background: #faf7f2; color: #2a1f28; font-size: 11.5px; line-height: 1.45; box-shadow: 0 6px 24px #0002; }
+.sheet header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd1c4; padding-bottom: 8px; text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; color: #7a4a6e; }
+.brand { font: italic 700 18px Georgia, serif; text-transform: none; letter-spacing: 0; color: #4d2a45; }
+.pill { background: #4d2a45; color: #fff; border-radius: 99px; padding: 3px 12px; }
+.sheet h2 { font: 700 30px/1.15 Georgia, serif; margin: 14px 0 2px; }
+.sheet .sub { font: italic 15px Georgia, serif; color: #7a4a6e; margin: 0 0 12px; }
+.sheet footer { position: absolute; left: 32px; right: 32px; bottom: 16px; border-top: 1px solid #ddd1c4; padding-top: 6px; font-size: 9px; color: #8b7d86; }
+.sheet p { margin: 4px 0 6px; }
+.sheet ul { margin: 4px 0; padding-left: 16px; }
+.sheet h3 { font: 700 13px Georgia, serif; margin: 0 0 6px; }
+.sheet h4 { margin: 8px 0 4px; color: #a8832f; text-transform: uppercase; font-size: 10px; }
+.box { background: #fff; border: 1px solid #e8ded2; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; min-width: 0; }
+.box.good { background: #f3f7f0; } .box.bad { background: #fbeeee; } .box.gold { background: #f8efd9; }
+.g { display: grid; gap: 10px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sheet figure { margin: 0; text-align: center; }
+.sheet figure img { display: block; width: 100%; border-radius: 8px; }
+.g2 > .box figure img { max-width: 300px; margin: 0 auto; }
+.big { font: 700 16px Georgia, serif; }
+.sheet .g4 figure img { max-width: 158px; margin: 0 auto; }
+.hint { color: #8b7d86; font-size: 10px; }
+.quote { font: italic 13px Georgia, serif; }
+.sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw div { width: 74px; text-align: center; font-size: 9.5px; }
+.sw i { display: block; height: 34px; border-radius: 7px; border: 1px solid #0002; margin-bottom: 3px; }
+.sw.small { gap: 6px; } .sw.small div { width: 44px; font-size: 8.5px; line-height: 1.2; } .sw.small i { height: 20px; }
+.tile { border: 1px solid #e8ded2; border-radius: 8px; padding: 8px; background: #fff; display: flex; flex-direction: column; gap: 2px; }
+.tile.on { border: 2px solid #4d2a45; background: #f5edf3; }
+.tile em { color: #a8832f; font-style: normal; font-weight: 700; }
+.tile span { font-size: 10px; color: #6d5f69; }
+.tile.item { align-items: center; text-align: center; margin-bottom: 6px; }
+.tile.item svg { width: 66px; height: 66px; }
+.look { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 10px; }
+.fig svg { display: block; width: 100%; max-height: 220px; }
+.sheet ul.num { list-style: decimal; }
+.sheet ul.ok, .sheet ul.no { list-style: none; padding-left: 0; }
+.sheet ul.ok li::before { content: "✓ "; color: #2f7d4f; font-weight: 700; }
+.sheet ul.no li::before { content: "✕ "; color: #b3261e; font-weight: 700; }
+.sheet table { width: 100%; border-collapse: collapse; margin-bottom: 12px; background: #fff; }
+.sheet th { background: #4d2a45; color: #fff; }
+.sheet th, .sheet td { padding: 8px 10px; border-bottom: 1px solid #e8ded2; text-align: left; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 99px; margin-right: 6px; border: 1px solid #0003; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  main.report { padding: 0; }
+  #doc { zoom: 1 !important; }
+  .sheet { margin: 0 auto; box-shadow: none; height: 1122px; min-height: 0; overflow: hidden; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+}

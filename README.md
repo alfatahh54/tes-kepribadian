@@ -6,6 +6,8 @@ Situs statis tanpa build dan tanpa dependensi.
 - `warna.html` : cek warna dan gaya dari foto
 - `kacamata.html` : saran bingkai kacamata dari bentuk wajah
 
+- `laporan.html` : laporan gaya 17 halaman dari foto
+
 ## Menjalankan lokal
     python3 -m http.server 8000
 
