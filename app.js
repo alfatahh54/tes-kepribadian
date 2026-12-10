@@ -271,6 +271,7 @@
       '<section class="hero result"><p class="eyebrow">Laporan Kepribadian &amp; Karier · Kelompok ' + g.name + '</p>' +
       '<p class="type">' + r.type + '</p><h1>' + t.name + '</h1><p>' + t.summary + '</p>' +
       '<p class="meta">' + (state.name.trim() ? esc(state.name.trim()) + ' · ' : '') + esc(state.date || '-') + '</p></section>' +
+      '<p class="center no-print"><a class="fullreport" href="laporan-mbti.html">Buka laporan lengkap 22 halaman &rarr;</a></p>' +
       '<nav class="tabs no-print" role="tablist">' + TABS.map(function (x) {
         return '<button role="tab" data-tab="' + x[0] + '" aria-selected="' + (x[0] === tab) + '">' + x[1] + '</button>';
       }).join('') + '</nav>' +

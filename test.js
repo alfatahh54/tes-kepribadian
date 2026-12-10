@@ -83,3 +83,9 @@ Object.keys(color.TONES).forEach(k => assert.ok(SD.SEASONS[k].length === 3 && SD
 console.log('Materi Laporan Gaya lulus');
 Object.keys(G.FRAMES).forEach(k => assert.ok(G.SIZES[k], 'ukuran ' + k));
 console.log('Model pasaran lulus');
+
+const MB = require('./mbti-data');
+const keys = a => Object.keys(MB.L[a]).sort().join();
+[['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']].forEach(p => assert.strictEqual(keys(p[0]), keys(p[1]), p.join('/')));
+Object.keys(data.TYPES).forEach(k => assert.ok(MB.GROUPS[k[1] === 'N' ? 'N' + k[2] : 'S' + k[3]], k));
+console.log('Materi laporan 22 halaman lulus');

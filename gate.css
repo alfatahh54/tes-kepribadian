@@ -1,0 +1,4 @@
+.gate { max-width: 360px; margin: 48px auto; padding: 28px 24px; text-align: center; background: #fff; border: 1px solid #e3e5f0; border-radius: 16px; box-shadow: 0 8px 28px #0001; }
+.gate input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; text-align: center; letter-spacing: .12em; border: 1px solid #c5c9da; border-radius: 10px; }
+.gate button { font: inherit; padding: 11px 26px; border: 0; border-radius: 99px; background: #4d2a45; color: #fff; cursor: pointer; }
+.gate #gate-error { color: #b3261e; font-weight: 600; min-height: 1.4em; margin: 8px 0; }

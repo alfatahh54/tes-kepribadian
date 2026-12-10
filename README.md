@@ -8,6 +8,12 @@ Situs statis tanpa build dan tanpa dependensi.
 
 - `laporan.html` : laporan gaya 17 halaman dari foto
 
+- `laporan-mbti.html` : laporan kepribadian 22 halaman dari hasil tes
+
+## Kode akses laporan
+Laporan lengkap meminta kode akses. Ganti dengan `node set-code.js KODE-BARU`.
+Pemeriksaan berjalan di browser, jadi bukan pengamanan yang kuat.
+
 ## Menjalankan lokal
     python3 -m http.server 8000
 

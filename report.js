@@ -283,13 +283,16 @@
     const x = profile();
     const P = pages(x);
     app.className = 'report';
-    app.innerHTML = '<div class="toolbar no-print"><button id="back" class="secondary">&larr; Ubah data</button><button id="print">Cetak / Simpan PDF</button></div><div id="doc">' +
+    app.innerHTML = '<div class="toolbar no-print"><button id="back" class="secondary">&larr; Ubah data</button><button id="print">Cetak / Simpan PDF</button><button id="save">Unduh file</button></div><div id="doc">' +
       P.map(function (p, i) {
         const n = ('0' + (i + 1)).slice(-2);
         return '<article class="sheet"><header><span class="brand">Style File</span><span>Bab ' + n + ' · ' + p.chapter + '</span><span class="pill">' + n + ' / ' + P.length + '</span></header>' +
           '<h2>' + p.title + '</h2><p class="sub">' + p.sub + '</p>' + p.body + '<footer>Saran gaya berdasarkan foto dan pilihan Anda. Bukan penilaian ahli.</footer></article>';
       }).join('') + '</div>';
     $('back').onclick = renderForm;
+    $('save').onclick = function () {
+      window.Download({ name: 'laporan-gaya ' + form.name, title: 'Laporan Gaya', styles: ['style.css', 'report.css'], mainClass: 'report' });
+    };
     $('print').onclick = function () { window.print(); };
     fit();
     window.scrollTo(0, 0);
@@ -317,7 +320,7 @@
     $('file').onchange = function (e) { open(e.target.files[0]); };
     $('name').oninput = function (e) { form.name = e.target.value; };
     ['gender', 'skin', 'tone', 'shape'].forEach(function (id) { $(id).onchange = function (e) { form[id] = e.target.value; renderForm(); }; });
-    $('make').onclick = renderReport;
+    $('make').onclick = function () { window.Gate(renderReport, renderForm); };
   }
 
   window.addEventListener('resize', fit);
